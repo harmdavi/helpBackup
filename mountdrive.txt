@@ -1,0 +1,27 @@
+This is how you mount an exterinal hard drive to your computer using the terminal.
+
+1. "lsblk -f"
+2. Find the UUID that is associated with the drive you would like to mount. 
+
+For example, the drive could look like:
+
+"sda
+├─sda1
+│
+└─sda2
+     ntfs         Seagate Portable Drive 507EBD6100D1DD54"
+
+3. Run "sudo mount -U <UUID> <file path>" 
+
+for example the following command could look like:
+"sudo mount -U 507EBD6100D1DD54 /mnt/external"
+
+4. Then you can change to that file path "cd mnt/external" (for the example. you might need to create a file path if it doesnt already exsist.)
+
+you are then able to move from and to the drive using the typical terminal commands. 
+
+5. Remember to unmount the drive when you are done. "Sudo umount <file path>"
+
+for the example this will look like, "sudoe umount /mnt/external"
+
+  Note: I have created the /mnt/external file path and have not removed it so it is able to be used for mounting at any time. DAH 2025-11-03

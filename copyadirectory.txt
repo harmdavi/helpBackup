@@ -1,0 +1,5 @@
+To copy a directory use the following command: 
+
+cp -r <file> <destination>
+
+the -r flag allows for the copy to be recursive. This means that everything in the file path will also be copied. This is important if there are folders in the folders.

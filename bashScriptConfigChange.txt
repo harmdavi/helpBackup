@@ -1,0 +1,69 @@
+# This script is used to change the value of the font size in my ghostty configuration. I made it so if you run font inc, font dec, or font {number}(note the font size can only be changed between 5-20 otherwize the program will just set to the min or the max values) this shows how you are able to make a script that can change a setting in a config file. 
+
+#!/bin/bash
+
+# Ghostty config file path (change this if needed)
+CONFIG_FILE="$HOME/.config/ghostty/config"
+
+# Minimum and maximum font sizes
+MIN=4
+MAX=20
+
+# Get current font size from config
+current_size=$(grep -E '^font-size *= *[0-9]+' "$CONFIG_FILE" | sed -E 's/font-size *= *([0-9]+).*/\1/')
+
+# Exit if not found
+if [ -z "$current_size" ]; then
+  echo "Could not find 'font-size' in config."
+  exit 1
+fi
+
+# Function to update the font size in the config
+update_font_size() {
+  new_size="$1"
+  # Clamp the value
+  if (( new_size > MAX )); then
+    new_size=$MAX
+  elif (( new_size < MIN )); then
+    new_size=$MIN
+  fi
+
+  # Replace the font-size line
+  sed -i -E "s/^font-size *= *[0-9]+/font-size = $new_size/" "$CONFIG_FILE"
+  echo "Font size set to $new_size"
+
+  # Restart Ghostty (optional)
+  pkill ghostty
+  nohup ghostty >/dev/null 2>&1 &
+}
+
+case "$1" in
+  inc)
+    if (( current_size >= MAX )); then
+      echo "You are at max"
+    else
+      update_font_size $((current_size + 1))
+    fi
+    ;;
+  dec)
+    if (( current_size <= MIN )); then
+      echo "You are at min"
+    else
+      update_font_size $((current_size - 1))
+    fi
+    ;;
+  ''|*[!0-9]*)
+    echo "Invalid argument. Use: inc, dec, or a number between $MIN and $MAX."
+    ;;
+  *)
+    # Argument is a number
+    if (( $1 > MAX )); then
+      update_font_size $MAX
+    elif (( $1 < MIN )); then
+      update_font_size $MIN
+    else
+      update_font_size $1
+    fi
+    ;;
+esac
+#

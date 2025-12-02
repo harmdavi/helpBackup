@@ -1,0 +1,4 @@
+The documentation for the options for your w3m keybindings can be found at the following location:
+
+/usr/share/doc/w3m
+

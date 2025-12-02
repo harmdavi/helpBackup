@@ -1,0 +1,8 @@
+wget -E -H -k -p https://example.com
+
+find <starting_directory> -type f -name "*.html"
+
+
+if you are in the directory of the files you would like to search, you can do the following command:
+
+find  -type f -name "*.html"

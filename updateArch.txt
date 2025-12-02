@@ -1,0 +1,8 @@
+
+Troubleshooting steps if the standard update fails
+Ensure you have the latest archlinux-keyring package:
+sudo pacman -S archlinux-keyring 
+Manually refresh the keys:
+sudo pacman-key --refresh-keys 
+Run a full system update again:
+sudo pacman -Syu 

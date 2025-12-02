@@ -1,0 +1,41 @@
+To make a snapshot,
+sudo omarchy-snapshot create
+
+To list exsisting snapshots,
+sudo snapper list
+
+Additionally, If you want to make a description along with the backup,
+sudo snapper create --description "Before big update"
+
+
+
+To backup to an external hard drive, 
+
+Plug in and mount your drive:
+
+sudo mkdir -p /mnt/backup
+sudo mount /dev/sdX1 /mnt/backup
+
+
+(Replace /dev/sdX1 with your actual device from lsblk.)
+
+List your snapshots:
+
+sudo btrfs subvolume list /
+
+
+Choose one to back up (e.g., .snapshots/5/snapshot).
+
+Send it to your external drive:
+
+sudo btrfs send /.snapshots/5/snapshot | sudo btrfs receive /mnt/backup/
+
+
+This creates a byte-for-byte copy of your system snapshot on the external drive.
+
+Later, to restore:
+
+sudo btrfs send /mnt/backup/snapshot-5 | sudo btrfs receive /
+
+
+You can even automate this (I can show a script if you’d like).
